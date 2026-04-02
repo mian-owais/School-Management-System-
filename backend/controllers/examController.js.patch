@@ -1,0 +1,11 @@
+--- backend/controllers/examController.js
++++ backend/controllers/examController.js
+@@ -107,7 +107,7 @@
+ // Get student results
+ exports.getStudentResults = async (req, res, next) => {
+   try {
+-    const { studentId } = req.query;
++    const studentId = req.user.role === 'student' ? req.user.userId : req.query.studentId;
+ 
+     const results = await Result.find({ student: studentId })
+       .populate('exam', 'title examDate')

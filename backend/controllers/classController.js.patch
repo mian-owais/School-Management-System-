@@ -1,0 +1,15 @@
+--- controllers/classController.js
++++ controllers/classController.js
+@@ -51,6 +51,11 @@
+     });
+ 
+     await newClass.save();
++    
++    // If other sections of the same grade have subjects, inherit them automatically
++    const existingGrade = await Class.findOne({ name: name, _id: { $ne: newClass._id } });
++    if (existingGrade && existingGrade.subjects.length > 0) {
++      await Class.findByIdAndUpdate(newClass._id, { subjects: existingGrade.subjects });
++    }
+ 
+     res.status(201).json({
+       message: 'Class created successfully',

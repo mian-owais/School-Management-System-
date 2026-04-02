@@ -1,0 +1,31 @@
+--- controllers/materialController.js
++++ controllers/materialController.js
+@@ -29,14 +29,26 @@
+       }
+     }
+ 
++    // Determine proper file type
++    let generatedFileType = 'other';
++    if (req.file.mimetype.includes('pdf')) {
++        generatedFileType = 'pdf';
++    } else if (req.file.mimetype.includes('image')) {
++        generatedFileType = 'jpg';
++    } else if (req.file.mimetype.includes('video')) {
++        generatedFileType = 'video';
++    } else if (req.file.mimetype.includes('word') || req.file.mimetype.includes('document')) {
++        generatedFileType = 'doc';
++    }
++
+     const material = new CourseMaterial({
+       title,
+       description,
+       subject: finalSubjectId || undefined,
+       class: classId || undefined,
+       topic,
+       uploadedBy: req.user.userId,
+       fileUrl: `/uploads/materials/${req.file.filename}`,
+-      fileType: req.file.mimetype.split('/')[0],
++      fileType: generatedFileType,
+       fileSize: req.file.size,
+     });
+ 

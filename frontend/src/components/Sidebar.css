@@ -1,0 +1,21 @@
+.sidebar {
+  background: #f0f2f5;
+}
+
+.sidebar .ant-menu {
+  background: transparent;
+}
+
+.sidebar .ant-menu-item {
+  padding-left: 24px;
+}
+
+.sidebar .ant-menu-item a {
+  color: #000;
+  text-decoration: none;
+}
+
+.sidebar .ant-menu-item-selected {
+  background-color: #e6e0ff !important;
+  border-right: 4px solid #667eea;
+}
